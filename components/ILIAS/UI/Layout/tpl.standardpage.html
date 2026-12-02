@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="{LANGUAGE}" dir="{TEXT_DIRECTION}">
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	{META_DATA}
+
+	<!-- BEGIN for_ui_examples_only -->
+	<!-- ATTENTION: This only exists to provide an example of the complete page.     -->
+	<!-- This won't be included in renderings of ordinary pages. Also have a look    -->
+	<!-- into \ILIAS\UI\Implementation\Component\Layout\Page\Renderer::setHeaderVars -->
+	<base href="{BASE}" />
+	<!-- END for_ui_examples_only -->
+
+	<title>{VIEW_TITLE}: {SHORT_TITLE}</title>
+	<link rel="icon" href="{FAVICON_PATH}" type="image/x-icon">
+	
+	<!-- This is the safest place for now to initialize our global namespace which is -->
+	<!-- used by several scripts included on the way to expose their business logic.  -->
+	<script type="application/javascript">var il = il || {}; window.il = il;</script>
+
+	<style>
+		{CSS_INLINE}
+	</style>
+
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/init.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/typography.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/colorscheme.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/layout.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/course.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/ilias.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/forms.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/modal.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/inbox.css" />
+	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/certificate.css" />
+
+	<!-- BEGIN css_file -->
+	<link rel="stylesheet" type="text/css" href="{CSS_FILE}" />
+	<!-- END css_file -->
+	<script type="text/javascript" src="./Customizing/skin/dci/js/dom.js"></script>
+</head>
+<body class="c-layout__page {BODY_CLASS}">
+	<!-- BEGIN mode_info -->
+	{MODEINFO}
+	<!-- END mode_info -->
+
+	<div class="il-page-overlay">
+		{OVERLAY}
+	</div>
+
+	<div class="il-layout-page page<!-- BEGIN slates_engaged --> with-mainbar-slates-engaged<!-- END slates_engaged -->" <!-- BEGIN with_id --> id="{ID}"<!-- END with_id -->>
+		<header>
+			<div class="logo">
+				<a href="ilias.php?baseClass=ilDashboardGUI&amp;cmd=jumpToSelectedItems">
+					<img src="./Customizing/skin/dci/images/dci-logo.svg" alt="DCI logo" />
+				</a>
+			</div>
+			<div class="dci-controls">
+				<div class="dci-main-controls">
+					<div class="nav il-maincontrols">
+						{MAINBAR}
+					</div>
+					<div class="metabar">{METABAR}</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="il-system-infos">
+			{SYSTEMINFOS}
+		</div>
+
+		<div class="dci-page-wrapper">
+			<div class="breadcrumbs">
+				{BREADCRUMBS}
+			</div>
+
+			<main class="il-layout-page-content dci-layout-page-content">
+				<div class="dci-course-cover"></div>
+				<div class="dci-sidebar">
+					<div class="dci-sidebar-toggle">
+						<div class="open">
+							<span class="icon-menu"></span>
+						</div>
+						<div class="close">
+							<span class="icon-close"></span>
+						</div>
+					</div>
+					{DCI_COURSE_MENU}
+				</div>
+				<div class="dci-main-content">
+					<!-- BEGIN mode_info -->
+					{MODEINFO}
+					<!-- END mode_info -->
+					{CONTENT}
+				</div>
+
+				<!-- BEGIN pagefooter -->
+				<footer role="contentinfo">
+					{FOOTER}
+					{LANGUAGE_SELECTOR}
+				</footer>
+				<!-- END pagefooter -->
+			</main>
+		</div>
+	</div>
+
+	<!-- BEGIN js_file -->
+	<script src="{JS_FILE}"></script>
+	<!-- END js_file -->
+
+	<!-- BEGIN on_load_code -->
+	<script>
+		<!-- BEGIN on_load_code_inner -->
+		il.Util.addOnLoad(function() {
+			{OLCODE}
+		});
+		<!-- END on_load_code_inner -->
+	</script>
+	<!-- END on_load_code -->
+	
+</body>
+</html>

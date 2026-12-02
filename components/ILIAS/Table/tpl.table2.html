@@ -77,28 +77,9 @@
         </script>
         <!-- END filter_hidden -->
             
-        {TEMPLATE_SELECTOR} {EXPORT_SELECTOR}
+        {EXPORT_SELECTOR}
     
-        <!-- BEGIN template_editor -->
-        <div class="ilFloatRight">
-            <div id="{TEMPLATE_CREATE_ID}" class="ilOverlay" style="padding:10px; margin-top:27px;">
-                {TXT_TEMPLATE_CREATE}:<br />
-                <input type="text" id="{TEMPLATE_CREATE_ID}_name" name="tbltplcrt" style="width:150px" />
-                <input type="submit" class="btn btn-default" name="cmd[{TEMPLATE_CREATE_CMD}]" value="{TXT_TEMPLATE_CREATE_SUBMIT}" onclick="if (document.getElementById('{TEMPLATE_CREATE_ID}_name').value == '') { return false; }" />
-            </div>
-        </div>
-        <!-- END template_editor -->
-        <!-- BEGIN template_editor_delete -->
-        <div class="ilFloatRight">
-            <div id="{TEMPLATE_DELETE_ID}" class="ilOverlay" style="padding:10px; margin-top:27px;">
-                {TXT_TEMPLATE_DELETE}:<br />
-                <select name="tbltpldel" id="{TEMPLATE_DELETE_ID}_name" style="width:150px">
-                <!-- BEGIN template_editor_delete_item --><option value="{TEMPLATE_DELETE_OPTION_VALUE}">{TEMPLATE_DELETE_OPTION}</option><!-- END template_editor_delete_item -->
-                </select>
-                <input type="submit" class="btn btn-default" name="cmd[{TEMPLATE_DELETE_CMD}]" value="{TXT_TEMPLATE_DELETE_SUBMIT}" onclick="if (document.getElementById('{TEMPLATE_DELETE_ID}_name').value == '') { return false; }" />
-            </div>
-        </div>
-        <!-- END template_editor_delete -->
+
         
         </td>
         </tr></table>
@@ -159,11 +140,14 @@
                      onClick="il.Util.setChecked('{HEAD_SELECT_ALL_FORM_NAME}', '{HEAD_SELECT_ALL_CHECKBOX_NAME}', document.forms['{HEAD_SELECT_ALL_FORM_NAME}'].elements['{HEAD_CHECKBOXNAME}'].checked);" />
           </th>
           <!-- END tbl_header_top_select_all -->
+          <!-- BEGIN tbl_header_top_select_column -->
+          <th {TBL_COLUMN_WIDTH}><span class="sr-only">{TXT_SELECTION}</span></th>
+          <!-- END tbl_header_top_select_column -->
     <!-- BEGIN tbl_header_no_link -->
-            <th {TBL_COLUMN_WIDTH_NO_LINK} {TBL_COLUMN_CLASS_NO_LINK}><span id="{HEAD_CELL_NL_ID}">{TBL_HEADER_CELL_NO_LINK}</span></th>
+            <th {TBL_COLUMN_WIDTH_NO_LINK} {TBL_COLUMN_CLASS_NO_LINK}{TBL_HEADER_CELL_TITLE}><span id="{HEAD_CELL_NL_ID}">{TBL_HEADER_CELL_NO_LINK}</span></th>
     <!-- END tbl_header_no_link -->
     <!-- BEGIN tbl_header_cell -->
-        <th {TBL_COLUMN_WIDTH} {TBL_COLUMN_CLASS}>
+        <th {TBL_COLUMN_WIDTH} {TBL_COLUMN_CLASS}{TBL_HEADER_CELL_TITLE}>
           <a class="tblheader" href="{TBL_ORDER_LINK}" title="{TBL_ORDER_ALT}"><span id="{HEAD_CELL_ID}">{TBL_HEADER_CELL}</span>
     <!-- BEGIN tbl_order_image -->
               <span class="{ORDER_CLASS}"><span class="sr-only">{ORDER_TXT}</span></span>

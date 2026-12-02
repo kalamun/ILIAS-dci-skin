@@ -33,7 +33,7 @@ function initLoginPage() {
   const container = document.querySelector('.c-field-password');
   const field = container.querySelector('input');
 
-  container.querySelectorAll('.c-field-password__revelation-glyph a').forEach((switcher) => {
+  container.querySelectorAll('.c-field-password__revelation-glyph :is(a, button)').forEach((switcher) => {
     switcher.addEventListener('click', () => {
       field.type = (field.type === 'password' ? 'text' : 'password');
       container.classList.toggle('revealed', field.type === 'text');
@@ -168,7 +168,7 @@ function refactorCoursePage() {
       if (headings.length) {
         headings.forEach((heading, index) => {
           const internalMenuLi = document.createElement('li');
-          internalMenuLi.innerHTML = heading.textContent.trim();
+          internalMenuLi.textContent = heading.textContent.trim();
           internalMenuLi.addEventListener('click', () => scrollToElement(heading));
           internalMenuUl.appendChild(internalMenuLi);
           heading.dataset.index = index;
@@ -336,28 +336,47 @@ function reloadCard(card) {
   return true;
 }
 
+/* Resolve a link to an absolute http(s) URL; anything else (javascript:, data:,
+   unparsable...) returns null so the caller leaves the link to the browser. */
+function getSafeHttpUrl(link) {
+  if (!link || !link.href) return null;
+  let url;
+  try {
+    url = new URL(link.href, window.location.href);
+  } catch (err) {
+    return null;
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+  return url;
+}
+
 function openLinkInPopup(e) {
+  const link = e.currentTarget || e.target;
+  const url = getSafeHttpUrl(link);
+  /* not an http(s) link: keep the browser's default behaviour */
+  if (!url) return;
+
   e.preventDefault();
   e.stopImmediatePropagation();
-
-  const link = e.currentTarget || e.target;
-  if (!link) return;
 
   const popupWidth = Math.min(1200, window.screen.width);
   const popupHeight = Math.min(700, window.screen.height);
   const popupLeft = (window.screen.width - popupWidth) / 2;
   const popupTop = (window.screen.height - popupHeight) / 2;
-  window.open(link, 'iliasLinkPopUpWindow', `height=${popupHeight}, width=${popupWidth}, left=${popupLeft}, top=${popupTop}, resizable=yes, scrollbars=yes, toolbar=yes`);
+  window.open(url.href, 'iliasLinkPopUpWindow', `height=${popupHeight}, width=${popupWidth}, left=${popupLeft}, top=${popupTop}, resizable=yes, scrollbars=yes, toolbar=yes, noopener, noreferrer`);
 }
 
 function openLinkInModal(e) {
+  const link = e.currentTarget || e.target;
+  const url = getSafeHttpUrl(link);
+  /* only http(s) links are opened in the modal; anything else (javascript:,
+     data:...) keeps the browser's default behaviour */
+  if (!url) return;
+
   e.preventDefault();
   e.stopImmediatePropagation();
 
   closeModal();
-
-  const link = e.currentTarget || e.target;
-  if (!link) return;
 
   let parentCard = false;
   for (let parent = link; parent; parent = parent.parentNode) {
@@ -392,10 +411,17 @@ function openLinkInModal(e) {
   const modalBody = document.createElement('DIV');
   modalBody.className = 'dci-modal_body';
 
-  const isVideo = !!link.href.match(/\.mp4$/) || link.href.includes('cmd=displayMedia');
+  const isVideo = !!url.href.match(/\.mp4$/) || url.href.includes('cmd=displayMedia');
 
   const modalBodyContent = document.createElement('IFRAME');
-  modalBodyContent.src = link.href;
+  if (url.origin !== window.location.origin) {
+    /* third-party page: no navigation of the ILIAS window, no referrer.
+       ILIAS content (same origin) is not sandboxed: it needs scripts and its
+       own origin, and a sandbox granting both would be ineffective anyway. */
+    modalBodyContent.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation');
+    modalBodyContent.referrerPolicy = 'no-referrer';
+  }
+  modalBodyContent.src = url.href;
 
   modalWrapper.className = `dci-modal${isVideo ? ' is-video' : ''}`;
 

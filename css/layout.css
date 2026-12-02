@@ -523,6 +523,15 @@ footer .il-footer-links button {
           > ul ul li.selected > a {
             color: var(--color-red);
           }
+          /* visible but not yet accessible (precondition, availability period): shown without link */
+          li.is-locked {
+            cursor: default;
+
+            > a.is-locked {
+              opacity: 0.55;
+              cursor: not-allowed;
+            }
+          }
         }
 
         ul {
@@ -958,8 +967,21 @@ div.ilStartupSection {
     font-size: 1.3em;
     padding: 0.3em;
 
-    a {
+    /* ILIAS 10: glyph link <a>; ILIAS 11: shy button <button class="btn btn-link"> */
+    :is(a, button) {
       color: var(--color-dark-grey);
+      cursor: pointer;
+      font-size: inherit;
+      /* the ILIAS 11 button must not inherit the red DCI button look (init.css forces a white colour) */
+      color: var(--color-dark-grey) !important;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      min-height: 0;
+      line-height: 1;
 
       &:hover {
         color: var(--color-black);
