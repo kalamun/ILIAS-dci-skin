@@ -184,7 +184,7 @@ function refactorCoursePage() {
 
     /* open scorm in modal */
     rowWrapper.querySelectorAll(
-      '.kalamun-card:where([data-type=sahs], [data-type=htlm], [data-type=html], [data-type=file], [data-type=exc], [data-type=tst], [data-type=copa], [data-type=svy]) a',
+      '.kalamun-card:where([data-type=sahs], [data-type=htlm], [data-type=html], [data-type=file], [data-type=exc], [data-type=tst], [data-type=copa], [data-type=svy], [data-type=lti]) a',
     ).forEach((link) => {
       link.addEventListener('click', openLinkInModal);
     });
@@ -284,7 +284,7 @@ function reloadCard(card) {
 
           /* open scorm in modal */
           if (
-            ['sahs', 'htlm', 'html', 'file', 'exc', 'tst', 'copa', 'svy'].includes(
+            ['sahs', 'htlm', 'html', 'file', 'exc', 'tst', 'copa', 'svy', 'lti'].includes(
               newCard.dataset.type,
             )
           ) {
