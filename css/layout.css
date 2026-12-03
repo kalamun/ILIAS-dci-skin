@@ -362,12 +362,17 @@ main > footer {
     display: flex;
     flex-direction: row;
     align-items: top;
+    gap: 1em;
 
     ul {
       list-style: none;
       padding: 0;
       display: flex;
       gap: 0.5em;
+
+      li {
+        margin: 0;
+      }
     }
     
     section .c-maincontrols__footer-grid__item {
