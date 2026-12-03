@@ -4,7 +4,8 @@ body > .page {
   height: 100svh;
   overflow: hidden;
 
-  --sidebar-width: 25rem;
+  /* --dci-sidebar-width: set on <html> by dom.js when the user resizes the sidebar */
+  --sidebar-width: max(12rem, var(--dci-sidebar-width, 25rem));
 }
 
 /* header */
@@ -357,6 +358,26 @@ main > footer {
   align-items: center;
   justify-content: space-between;
 
+  .il-maincontrols-footer {
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 0.5em;
+    }
+    
+    section .c-maincontrols__footer-grid__item {
+      display: flex;
+      flex-direction: row;
+      align-items: top;
+      gap: 0.5em;
+    }
+  }
+
   .il-footer-content {
     display: flex;
     gap: 0.5rem;
@@ -428,6 +449,11 @@ footer .il-footer-links button {
       &.sidebar-closed {
         grid-template-columns: 0 1fr;
       }
+      &.sidebar-resizing {
+        transition: none;
+        cursor: col-resize;
+        user-select: none;
+      }
 
       /* sidebar */
       > .dci-sidebar {
@@ -436,16 +462,49 @@ footer .il-footer-links button {
         position: sticky;
         top: 0;
         font-size: var(--font-size-small);
-        overflow: auto;
+        /* the menu scrolls, not the sidebar: the resize handle stays in view */
+        overflow: visible;
         z-index: 100;
         max-height: 100svh;
 
         &.closed {
-          overflow: visible;
-
-          .dci-course-tabs-inner {
+          .dci-course-tabs-inner,
+          .dci-sidebar-resizer {
             display: none;
           }
+        }
+
+        /* drag handle on the right border (added by dom.js) */
+        .dci-sidebar-resizer {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: -4px;
+          width: 8px;
+          cursor: col-resize;
+          touch-action: none;
+          z-index: 999;
+
+          &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 3px;
+            width: 2px;
+            background: transparent;
+            transition: background-color 0.2s ease-in-out;
+          }
+          &:hover::after,
+          &:focus-visible::after {
+            background: var(--color-red);
+          }
+          &:focus-visible {
+            outline: none;
+          }
+        }
+        &.resizing .dci-sidebar-resizer::after {
+          background: var(--color-red);
         }
 
         .dci-sidebar-toggle {
@@ -508,6 +567,8 @@ footer .il-footer-links button {
 
         .dci-course-tabs-inner {
           width: var(--sidebar-width);
+          max-height: 100svh;
+          overflow: auto;
 
           > ul > li {
             padding: 0;
@@ -651,6 +712,15 @@ html:is(.dci-sidebar-closed, .dci-in-iframe) .page > .dci-page-wrapper > .dci-la
 }
 html:is(.dci-sidebar-closed, .dci-in-iframe) .dci-sidebar .dci-course-tabs-inner {
   display: none;
+}
+/* - course menu listing only the course itself (is-empty, set by the DciSkin
+     plugin): closed until opened; dom.js takes over with sidebar-ready. */
+.page > .dci-page-wrapper > .dci-layout-page-content:not(.sidebar-ready):has(> .dci-sidebar .dci-course-tabs-inner.is-empty) {
+  grid-template-columns: 0 1fr;
+
+  > .dci-sidebar .dci-course-tabs-inner {
+    display: none;
+  }
 }
 html.dci-in-iframe .page > header,
 html.dci-in-iframe .dci-layout-page-content > footer {

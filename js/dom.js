@@ -7,6 +7,8 @@
     if (window.localStorage.getItem('sidebar_closed') === 'true') {
       root.classList.add('dci-sidebar-closed');
     }
+    const sidebarWidth = Number(window.localStorage.getItem('sidebar_width'));
+    if (sidebarWidth > 0) root.style.setProperty('--dci-sidebar-width', `${sidebarWidth}px`);
   } catch (err) { /* storage unavailable: sidebar starts open */ }
   if (window.parent !== window) root.classList.add('dci-in-iframe');
   /* header menus are hidden by CSS until ILIAS' own init shows them; if that
@@ -127,12 +129,17 @@ function initSideBar() {
     toggleMenu?.addEventListener('click', toggleSideBar);
 
     const innerMenu = sideBar.querySelector('.dci-course-tabs-inner');
+    /* only the course itself in the menu: closed until the user opens it */
+    const isEmpty = !!innerMenu?.classList.contains('is-empty');
 
     const closed = window.localStorage.getItem('sidebar_closed') === 'true';
-    sideBar.classList.toggle('closed', closed || !innerMenu);
-    pageContent.classList.toggle('sidebar-closed', closed || !innerMenu);
-    /* the element classes take over from the pre-paint flag (see top of file) */
+    sideBar.classList.toggle('closed', closed || !innerMenu || isEmpty);
+    pageContent.classList.toggle('sidebar-closed', closed || !innerMenu || isEmpty);
+    /* the element classes take over from the pre-paint flags (see top of file
+       and layout.css) */
+    pageContent.classList.add('sidebar-ready');
     document.documentElement.classList.remove('dci-sidebar-closed');
+    if (innerMenu) initSideBarResize(sideBar, pageContent);
     setTimeout(() => {
       sideBar.classList.toggle('active', !!innerMenu);
       pageContent.classList.toggle('sidebar-active', !!innerMenu);
@@ -249,10 +256,74 @@ function toggleSideBar() {
   const pageContent = document.querySelector('.dci-layout-page-content');
   sideBar?.classList.toggle('closed');
   pageContent?.classList.toggle('sidebar-closed');
-  window.localStorage.setItem(
-    'sidebar_closed',
-    sideBar.classList.contains('closed'),
-  );
+  /* an empty menu always starts closed: opening it is not a preference */
+  if (!sideBar?.querySelector('.dci-course-tabs-inner.is-empty')) {
+    window.localStorage.setItem(
+      'sidebar_closed',
+      sideBar.classList.contains('closed'),
+    );
+  }
+}
+
+/* width of the sidebar, in px, kept between 12rem and 60% of the page */
+function setSideBarWidth(width, pageContent) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const min = 12 * rem;
+  const max = Math.max(min, pageContent.clientWidth * 0.6);
+  const clamped = Math.round(Math.min(max, Math.max(min, width)));
+  document.documentElement.style.setProperty('--dci-sidebar-width', `${clamped}px`);
+  return clamped;
+}
+
+function saveSideBarWidth(width) {
+  try {
+    window.localStorage.setItem('sidebar_width', width);
+  } catch (err) { /* storage unavailable: width kept for this page only */ }
+}
+
+/* drag the right border of the sidebar to resize it (arrow keys when focused) */
+function initSideBarResize(sideBar, pageContent) {
+  const handle = document.createElement('div');
+  handle.className = 'dci-sidebar-resizer';
+  handle.tabIndex = 0;
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-label', 'Resize sidebar');
+  sideBar.appendChild(handle);
+
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    const startX = e.clientX;
+    const startWidth = sideBar.getBoundingClientRect().width;
+    let width = startWidth;
+    sideBar.classList.add('resizing');
+    pageContent.classList.add('sidebar-resizing');
+
+    const onMove = (ev) => {
+      width = setSideBarWidth(startWidth + ev.clientX - startX, pageContent);
+    };
+    const onEnd = () => {
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onEnd);
+      handle.removeEventListener('pointercancel', onEnd);
+      sideBar.classList.remove('resizing');
+      pageContent.classList.remove('sidebar-resizing');
+      saveSideBarWidth(width);
+    };
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onEnd);
+    handle.addEventListener('pointercancel', onEnd);
+  });
+
+  handle.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -16, ArrowRight: 16 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const width = sideBar.getBoundingClientRect().width + step;
+    saveSideBarWidth(setSideBarWidth(width, pageContent));
+  });
 }
 
 function createMeter(progress) {
