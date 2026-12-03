@@ -432,6 +432,12 @@ function openLinkInModal(e) {
   const isVideo = !!url.href.match(/\.mp4$/) || url.href.includes('cmd=displayMedia');
 
   const modalBodyContent = document.createElement('IFRAME');
+  /* same identification as ILIAS' own embedded LTI iframe (tpl.lti_content.html):
+     some LTI tools rely on the frame's name */
+  modalBodyContent.id = 'ltiIframe';
+  modalBodyContent.name = 'ltiIframe';
+  /* let the framed content reach tools hosted on the local network (Chrome's Local Network Access) */
+  modalBodyContent.setAttribute('allow', 'local-network-access');
   if (url.origin !== window.location.origin) {
     /* third-party page: no navigation of the ILIAS window, no referrer.
        ILIAS content (same origin) is not sandboxed: it needs scripts and its

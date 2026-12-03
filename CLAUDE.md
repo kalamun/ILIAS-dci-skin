@@ -15,3 +15,9 @@ placeholder for every user of the skin, administrators and tutors included.
 
 CSS files do not use the placeholder: they refer to the skin's files with paths relative to the
 stylesheet (`url('../fonts/...')`).
+
+## Script version
+
+`dom.js` is loaded as `{SKIN_URI}/js/dom.js?v={DOM_JS_VERSION}`: the plugin replaces `{DOM_JS_VERSION}`
+with the file's modification time, so browsers fetch it again whenever it changes. Keep the parameter
+in both `tpl.standardpage.html` templates.
