@@ -133,3 +133,8 @@ body.is_course #ilContentContainer {
 .dci-card-preview .dci-card-progress.completed::after {
     content: 'COMPLETED';
 }
+
+/* native <meter> is replaced by .dci-meter in dom.js: don't paint it meanwhile */
+meter {
+    visibility: hidden;
+}

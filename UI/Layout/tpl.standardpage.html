@@ -24,6 +24,11 @@
 		{CSS_INLINE}
 	</style>
 
+	<!-- fonts used on first paint: fetch them with the CSS, not after it is parsed -->
+	<link rel="preload" href="{SKIN_URI}/fonts/montserrat-regular-webfont.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="{SKIN_URI}/fonts/montserrat-bold-webfont.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="{SKIN_URI}/fonts/dci-icons.woff2?13703597" as="font" type="font/woff2" crossorigin />
+
 	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/init.css" />
 	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/typography.css" />
 	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/colorscheme.css" />

@@ -82,6 +82,12 @@ header {
 }
 
 header {
+  /* ILIAS' mainbar.js / metabar init hide some entries (e.g. "More") on load,
+     then make the list visible with an inline style: keep it hidden until then
+     so the entries don't appear and disappear. Fallback in dom.js (window load). */
+  html:not(.dci-menus-ready) & :is(.il-mainbar-entries, .il-maincontrols-metabar) {
+    visibility: hidden;
+  }
   .nav {
     flex-grow: 2;
   }
@@ -633,6 +639,22 @@ footer .il-footer-links button {
       }
     }
   }
+}
+
+/* First-paint sidebar state, so the layout does not jump when dom.js runs:
+   - no course menu on the page: no sidebar column (CSS-only, no JS needed);
+   - sidebar closed by the user / page inside an iframe: flag set on <html>
+     by dom.js from <head>, before the body is parsed. */
+.page > .dci-page-wrapper > .dci-layout-page-content:not(:has(> .dci-sidebar .dci-course-tabs-inner)),
+html:is(.dci-sidebar-closed, .dci-in-iframe) .page > .dci-page-wrapper > .dci-layout-page-content {
+  grid-template-columns: 0 1fr;
+}
+html:is(.dci-sidebar-closed, .dci-in-iframe) .dci-sidebar .dci-course-tabs-inner {
+  display: none;
+}
+html.dci-in-iframe .page > header,
+html.dci-in-iframe .dci-layout-page-content > footer {
+  display: none;
 }
 
 .is_course .page > .dci-page-wrapper > .dci-layout-page-content {

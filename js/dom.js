@@ -1,3 +1,19 @@
+/* Runs synchronously from <head>, before <body> is parsed: flag the states that
+   change the layout on <html> so CSS gets the first paint right, instead of
+   waiting for DOMContentLoaded (initSideBar / initLayout) to fix it. */
+(() => {
+  const root = document.documentElement;
+  try {
+    if (window.localStorage.getItem('sidebar_closed') === 'true') {
+      root.classList.add('dci-sidebar-closed');
+    }
+  } catch (err) { /* storage unavailable: sidebar starts open */ }
+  if (window.parent !== window) root.classList.add('dci-in-iframe');
+  /* header menus are hidden by CSS until ILIAS' own init shows them; if that
+     init never runs, show them anyway once the page has loaded */
+  window.addEventListener('load', () => root.classList.add('dci-menus-ready'), { once: true });
+})();
+
 window.addEventListener('DOMContentLoaded', () => {
   initMenu();
   initSideBar();
@@ -115,6 +131,8 @@ function initSideBar() {
     const closed = window.localStorage.getItem('sidebar_closed') === 'true';
     sideBar.classList.toggle('closed', closed || !innerMenu);
     pageContent.classList.toggle('sidebar-closed', closed || !innerMenu);
+    /* the element classes take over from the pre-paint flag (see top of file) */
+    document.documentElement.classList.remove('dci-sidebar-closed');
     setTimeout(() => {
       sideBar.classList.toggle('active', !!innerMenu);
       pageContent.classList.toggle('sidebar-active', !!innerMenu);

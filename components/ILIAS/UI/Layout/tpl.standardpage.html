@@ -24,21 +24,26 @@
 		{CSS_INLINE}
 	</style>
 
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/init.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/typography.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/colorscheme.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/layout.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/course.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/ilias.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/forms.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/modal.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/inbox.css" />
-	<link rel="stylesheet" type="text/css" href="./Customizing/skin/dci/css/certificate.css" />
+	<!-- fonts used on first paint: fetch them with the CSS, not after it is parsed -->
+	<link rel="preload" href="{SKIN_URI}/fonts/montserrat-regular-webfont.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="{SKIN_URI}/fonts/montserrat-bold-webfont.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="{SKIN_URI}/fonts/dci-icons.woff2?13703597" as="font" type="font/woff2" crossorigin />
+
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/init.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/typography.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/colorscheme.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/layout.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/course.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/ilias.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/forms.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/modal.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/inbox.css" />
+	<link rel="stylesheet" type="text/css" href="{SKIN_URI}/css/certificate.css" />
 
 	<!-- BEGIN css_file -->
 	<link rel="stylesheet" type="text/css" href="{CSS_FILE}" />
 	<!-- END css_file -->
-	<script type="text/javascript" src="./Customizing/skin/dci/js/dom.js"></script>
+	<script type="text/javascript" src="{SKIN_URI}/js/dom.js"></script>
 </head>
 <body class="c-layout__page {BODY_CLASS}">
 	<!-- BEGIN mode_info -->
@@ -53,7 +58,7 @@
 		<header>
 			<div class="logo">
 				<a href="ilias.php?baseClass=ilDashboardGUI&amp;cmd=jumpToSelectedItems">
-					<img src="./Customizing/skin/dci/images/dci-logo.svg" alt="DCI logo" />
+					<img src="{SKIN_URI}/images/dci-logo.svg" alt="DCI logo" />
 				</a>
 			</div>
 			<div class="dci-controls">

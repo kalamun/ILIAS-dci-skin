@@ -17,10 +17,11 @@ Assign the skin to a non-admin user.
 ### Requirements
 * ILIAS 11 (branch `ilias11`; use branch `v10` for ILIAS 10)
 * PHP 8.3 or 8.4 (ILIAS 11 requirement)
-* DciSkin UserInterfaceHook plugin (it replaces `{BODY_CLASS}`, `{DCI_COURSE_MENU}`, `{LANGUAGE_SELECTOR}`,
-  `{LOGIN_THUMBNAIL}`... in the templates below). The skin's CSS, JS and images are loaded with paths relative
-  to the web root (`./Customizing/skin/dci/...`), so the skin stays styled without the plugin (and for the
-  administrators and tutors the plugin does not process). The logo links to
+* DciSkin UserInterfaceHook plugin (it replaces `{SKIN_URI}`, `{BODY_CLASS}`, `{DCI_COURSE_MENU}`,
+  `{LANGUAGE_SELECTOR}`, `{LOGIN_THUMBNAIL}`... in the templates below, for every user of the skin,
+  administrators and tutors included). The templates load the skin's CSS, JS, fonts and images from
+  `{SKIN_URI}` (always write the placeholder, never the actual path): without the plugin the skin is not
+  styled. The CSS files refer to the skin's fonts and images with paths relative to the stylesheet. The logo links to
   `ilias.php?baseClass=ilDashboardGUI&cmd=jumpToSelectedItems`; DciSkin redirects that URL to the configured
   homepage (`dci_homepage_url`).
 
@@ -99,6 +100,8 @@ the password reveal control is a shy `<button>` in ILIAS 11 (an `<a>` glyph in I
     Third-party pages are framed with `sandbox` (no top navigation) and `referrerpolicy="no-referrer"`; ILIAS pages (same origin) are unchanged.
   * SEC-SKN-005: external link popups are opened with `noopener,noreferrer`, and only for `http(s)` links.
   * CON-01: templates no longer depend on `{SKIN_URI}` / `{DCI_HOMEPAGE_URL}` being replaced by DciSkin.
+* Templates use `{SKIN_URI}` again for the skin's own URL (reverts CON-01 for `{SKIN_URI}`): DciSkin now
+  replaces it for every user of the skin, administrators and tutors included.
 
 ### Support
 * Bug reports and feature requests: open a ticket in https://github.com/kalamun/ilias-jitsi/issues
