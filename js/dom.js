@@ -188,7 +188,7 @@ function refactorCoursePage() {
       );
 
       const headings = rowWrapper.querySelectorAll(
-        '.dci-accordion-heading h2, #il_center_col > h2, #il_center_col > h1, .ilc_va_cntr_AccordCntr h2, .ilc_va_cntr_VAccordCntr h2',
+        '#il_center_col > h2, #il_center_col > h1, #il_center_col > .c-legacy__content--latex > h2, #il_center_col > .c-legacy__content--latex > h1, .dci-accordion-heading h2, .ilc_va_cntr_AccordCntr h2, .ilc_va_cntr_VAccordCntr h2',
       );
       if (headings.length) {
         headings.forEach((heading, index) => {
