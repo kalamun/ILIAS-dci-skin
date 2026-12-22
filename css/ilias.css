@@ -240,10 +240,10 @@ body :where(div.ilc_section_Special, a.ilc_section_Special, div.ilc_section_Back
   margin: 0 !important;
 }
 body #il_center_col > :is(h1, h2, h3, h4, h5, h6) {
-  margin-top: 30px !important;
+  margin-top: 0;
 }
 .flex-col figure.ilc_media_cont_MediaContainer {
-  margin: 0 auto !important;
+  margin: 0 auto;
 }
 
 /* dropdowns */

@@ -151,7 +151,7 @@ function refactorCoursePage() {
   const ilContentContainer = document.querySelector('#ilContentContainer');
   if (!ilContentContainer) return false;
 
-  const rowWrapper = ilContentContainer.querySelector('body.is_course .row');
+  const rowWrapper = ilContentContainer.querySelector('body.is_course .dci-page-wrapper');
   if (rowWrapper) {
     const cover = ilContentContainer.querySelector(
       '.xtb-banner',

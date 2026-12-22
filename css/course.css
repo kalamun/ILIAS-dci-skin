@@ -12,7 +12,7 @@ body:not(.is_inbox) #mainscrolldiv > ul#ilTab {
 #ilContentContainer {
     max-width: 1600px;
     margin: 0 auto;
-    padding: 0 20px 100px 20px;
+    padding: 0 20px 20px 20px;
 
     &.dci-course-page {
         font-size: var(--font-size-small);
@@ -20,7 +20,7 @@ body:not(.is_inbox) #mainscrolldiv > ul#ilTab {
     }
 
     .dci-course-title h1 {
-        font-size: var(--font-size-xxlarge) !important;
+        font-size: var(--font-size-xxlarge);
         margin-top: 0;
         margin-bottom: 0;
         font-weight: bold;
@@ -28,9 +28,8 @@ body:not(.is_inbox) #mainscrolldiv > ul#ilTab {
 
     .row {
         h1 {
-            font-size: var(--font-size-xxlarge) !important;
-            margin-top: 2em;
-            margin-bottom: 1em;
+            font-size: var(--font-size-xxlarge);
+            margin-block:0 1em;
             font-weight: bold;
             position: relative;
             padding: 0;
@@ -38,7 +37,7 @@ body:not(.is_inbox) #mainscrolldiv > ul#ilTab {
             border-right: 0;
         }
         h2 {
-            margin-top: 2em;
+            margin-top: 0;
         }
     }
 
@@ -128,11 +127,6 @@ body.is_course #ilContentContainer {
     left: 0;
 }
 
-
-/* cleanup eDami */
-.dci-card-preview .dci-card-progress.completed::after {
-    content: 'COMPLETED';
-}
 
 /* native <meter> is replaced by .dci-meter in dom.js: don't paint it meanwhile */
 meter {

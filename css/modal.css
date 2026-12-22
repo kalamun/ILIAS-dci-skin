@@ -101,3 +101,10 @@ body div.ilc_iim_ContentPopup {
     cursor: pointer;
 }
 
+
+body div.ilc_iim_ContentPopup {
+    display: none;
+}
+.dci-modal_body-inner {
+    padding: 20px;
+}

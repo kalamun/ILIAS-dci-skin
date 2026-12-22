@@ -185,25 +185,25 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-	font-weight: bold !important;
-	margin: 1em 0;
+	font-weight: bold;
+	margin: 0;
 	padding: 0;
-	line-height: 1em !important;
+	line-height: 1em;
 }
 h1 {
-	font-size: var(--font-size-xxxlarge) !important;
+	font-size: var(--font-size-xxxlarge);
 	line-height:1em;
 }
 h2 {
-	font-size: var(--font-size-xlarge) !important;
+	font-size: var(--font-size-xlarge);
 	line-height:1em;
 }
 h3 {
-	font-size: var(--font-size-large) !important;
+	font-size: var(--font-size-large);
 	line-height:1em;
 }
 h4 {
-	font-size: var(--font-size-normal) !important;
+	font-size: var(--font-size-normal);
 	line-height:1em;
 }
 h5 {
