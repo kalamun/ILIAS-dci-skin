@@ -191,7 +191,7 @@ function refactorCoursePage() {
       const headings = rowWrapper.querySelectorAll(
         '#il_center_col > h2, #il_center_col > div > h2, .dci-accordion-heading h2, .ilc_va_cntr_AccordCntr h2, .ilc_va_cntr_VAccordCntr h2',
       );
-      console.log({headings});
+
       if (headings.length) {
         headings.forEach((heading, index) => {
           const internalMenuLi = document.createElement('li');
