@@ -151,7 +151,8 @@ function refactorCoursePage() {
   const ilContentContainer = document.querySelector('#ilContentContainer');
   if (!ilContentContainer) return false;
 
-  const rowWrapper = ilContentContainer.querySelector('body.is_course .dci-page-wrapper');
+  /* .dci-page-wrapper contains #ilContentContainer: it can't be searched inside it */
+  const rowWrapper = document.querySelector('body.is_course .dci-page-wrapper');
   if (rowWrapper) {
     const cover = ilContentContainer.querySelector(
       '.xtb-banner',
@@ -188,8 +189,9 @@ function refactorCoursePage() {
       );
 
       const headings = rowWrapper.querySelectorAll(
-        '#il_center_col > h2, #il_center_col > h1, #il_center_col > .c-legacy__content--latex > h2, #il_center_col > .c-legacy__content--latex > h1, .dci-accordion-heading h2, .ilc_va_cntr_AccordCntr h2, .ilc_va_cntr_VAccordCntr h2',
+        '#il_center_col > h2, #il_center_col > div > h2, .dci-accordion-heading h2, .ilc_va_cntr_AccordCntr h2, .ilc_va_cntr_VAccordCntr h2',
       );
+      console.log({headings});
       if (headings.length) {
         headings.forEach((heading, index) => {
           const internalMenuLi = document.createElement('li');
